@@ -1,0 +1,19 @@
+services:
+  in-plane-sight:
+    build: .
+    container_name: in-plane-sight
+    restart: unless-stopped
+    ports:
+      - "3015:3000"
+    environment:
+      DEMO: ${DEMO:-0}
+      # Set to 1 behind a Cloudflare Tunnel
+      TRUST_PROXY: "1"
+      # DEFAULT_LAT: "53.80"
+      # DEFAULT_LON: "-1.55"
+      # DEFAULT_NAME: "Leeds"
+      # RECEIVER_URL: "http://192.168.1.50/tar1090/data/aircraft.json"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

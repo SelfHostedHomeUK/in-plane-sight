@@ -1,0 +1,15 @@
+{
+  "name": "in-plane-sight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Which planes are above you, where they're going, and whether their trails will linger",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
