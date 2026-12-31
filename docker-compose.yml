@@ -8,7 +8,7 @@ services:
     environment:
       DEMO: ${DEMO:-0}
       # Set to 1 behind a Cloudflare Tunnel
-      TRUST_PROXY: "1"
+      TRUST_PROXY: "0"
       # DEFAULT_LAT: "53.80"
       # DEFAULT_LON: "-1.55"
       # DEFAULT_NAME: "Leeds"
