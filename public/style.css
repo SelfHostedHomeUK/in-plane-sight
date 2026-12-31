@@ -1,5 +1,5 @@
 :root {
-  --sky: #cfe6f3;
+  --sky: #a9d3ec;
   --sky-deep: #2f7fb5;
   --ink: #14202a;
   --soft: #43545f;
@@ -24,7 +24,22 @@ a { color: #0b5c91; }
 :focus-visible { outline: 3px solid #0b5c91; outline-offset: 2px; }
 h1, h2, h3, p { margin: 0; }
 
-.top { padding-top: 28px; padding-bottom: 28px; }
+.top { position: relative; padding-top: 28px; padding-bottom: 28px; }
+.top > :not(.hero) { position: relative; }
+
+/* The plane at the top. Its trail matches the forecast once there is one. */
+.hero { position: absolute; right: 8px; top: 2px; width: min(48%, 460px); height: auto; pointer-events: none; }
+.hero .t { opacity: 0; transition: opacity 1.2s; }
+.hero:not([data-trail]) .t-maybe,
+.hero[data-trail="linger"] .t-linger,
+.hero[data-trail="maybe"] .t-maybe,
+.hero[data-trail="short"] .t-short { opacity: 1; }
+.h-body, .h-wing { fill: #fff; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.h-tail { fill: var(--sign); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.h-engine, .h-glass { fill: var(--ink); }
+.flight { animation: arrive 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes arrive { from { transform: translateY(170px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .flight { animation: none; } .hero .t { transition: none; } }
 .name { display: inline-block; background: var(--sign); font-weight: 700; padding: 4px 10px; border-radius: 4px; }
 h1 { font-size: clamp(2rem, 6.4vw, 3.5rem); line-height: 1.06; letter-spacing: -.025em; max-width: 17ch; margin: 18px 0 12px; text-wrap: balance; }
 .lead { max-width: 54ch; font-size: 1.1rem; }

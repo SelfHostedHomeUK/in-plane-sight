@@ -143,6 +143,9 @@ function planeRow(p, i) {
 function draw(data) {
   $('demo').hidden = !data.demo;
   drawWeather(data.weather);
+  // The plane at the top wears whatever trail the forecast gives it.
+  if (data.weather) $('hero').dataset.trail = data.weather.cruise.code;
+  else delete $('hero').dataset.trail;
   const planes = data.planes || [];
   drawDome(planes);
   $('where').textContent = `Within ${data.radiusMiles} miles of ${place.name}`;

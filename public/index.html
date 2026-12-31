@@ -10,6 +10,25 @@
 </head>
 <body>
 <header class="wrap top">
+  <svg id="hero" class="hero" viewBox="0 0 460 230" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="fade-long" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="350"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fade-mid" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="310"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fade-short" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="130"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g transform="translate(385 66) rotate(66)">
+      <g class="flight">
+        <g class="t t-linger" fill="url(#fade-long)"><path d="M-19 18C-21 90-30 200-46 350H-4C-9 200-13 90-15 18Z"/><path d="M19 18C21 90 30 200 46 350H4C9 200 13 90 15 18Z"/></g>
+        <g class="t t-maybe" fill="url(#fade-mid)"><path d="M-19 18C-20 110-22 200-25 310H-13C-14 200-15 110-15 18Z"/><path d="M19 18C20 110 22 200 25 310H13C14 200 15 110 15 18Z"/></g>
+        <g class="t t-short" fill="url(#fade-short)"><path d="M-19 18-20 130H-14L-15 18Z"/><path d="M19 18 20 130H14L15 18Z"/></g>
+        <path class="h-wing" d="M-4-12-58 26C-60 28-60 33-58 33L-4 17ZM4-12 58 26C60 28 60 33 58 33L4 17Z"/>
+        <path class="h-engine" d="M-20-4C-20-8-14-8-14-4L-15 10H-19ZM20-4C20-8 14-8 14-4L15 10H19Z"/>
+        <path class="h-tail" d="M-2 40-22 57V63L-2 58ZM2 40 22 57V63L2 58Z"/>
+        <path class="h-body" d="M0-62C4-58 6-50 6-42L5 34C4 48 2 60 0 68C-2 60-4 48-5 34L-6-42C-6-50-4-58 0-62Z"/>
+        <path class="h-glass" d="M-3.6-49C-2-52 2-52 3.6-49L3-46H-3Z"/>
+      </g>
+    </g>
+  </svg>
   <p class="name">In Plane Sight</p>
   <h1>Are they spraying chemicals? Or just going to Alicante.</h1>
   <p class="lead">See what’s flying over you, where it’s going, and whether today’s air will make the trails hang about.</p>
