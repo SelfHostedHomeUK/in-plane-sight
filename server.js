@@ -2,6 +2,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { look, findPlace, UpstreamError, DEMO } = require('./lib/sky');
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -24,7 +25,16 @@ const files = new Map();
 for (const f of fs.readdirSync(path.join(__dirname, 'public'))) {
   files.set(`/${f}`, { type: MIME[path.extname(f)], body: fs.readFileSync(path.join(__dirname, 'public', f)) });
 }
-files.set('/', files.get('/index.html'));
+// Stamp the styles and script with a fingerprint of their contents, so a
+// browser holding an old copy fetches the new one as soon as it changes.
+const page = files.get('/index.html');
+let html = page.body.toString('utf8');
+for (const f of ['/style.css', '/app.js']) {
+  const v = crypto.createHash('sha256').update(files.get(f).body).digest('hex').slice(0, 8);
+  html = html.replace(`"${f}"`, `"${f}?v=${v}"`);
+}
+page.body = Buffer.from(html);
+files.set('/', page);
 
 const SECURITY = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'",
