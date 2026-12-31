@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Plane Sight</title>
+<meta name="description" content="See which planes are above you, where they're going, and whether today's weather will make their trails linger.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="wrap top">
+  <p class="name">In Plane Sight</p>
+  <h1>Are they spraying chemicals, or going to Alicante?</h1>
+  <p class="lead">See what’s flying over you, where it’s going, and whether today’s air will make the trails hang about.</p>
+
+  <form id="find" class="find">
+    <button type="button" id="locate" class="primary">Check my sky</button>
+    <span class="or">or</span>
+    <label class="sr" for="q">Town or postcode</label>
+    <input id="q" name="q" type="text" placeholder="Town or postcode" autocomplete="off" maxlength="80">
+    <button type="submit">Look</button>
+  </form>
+  <p id="status" class="status" role="status"></p>
+</header>
+
+<main id="results" class="wrap" hidden>
+  <p id="demo" class="note" hidden>Sample data. The planes and routes were recorded over West Yorkshire on 31 December 2026. The weather is made up.</p>
+
+  <section class="sky" aria-labelledby="sky-h">
+    <div class="dome">
+      <svg id="dome" viewBox="-110 -110 220 220" role="img" aria-label="Map of the sky with north at the top. The planes are listed below."></svg>
+      <p class="cap">The middle is straight up, the edge is the horizon.</p>
+    </div>
+    <div class="forecast">
+      <h2 id="sky-h">Trails right now</h2>
+      <p id="outlook" class="outlook"></p>
+      <p id="why"></p>
+      <p id="cloud"></p>
+      <h3 id="hours-h">Next 12 hours</h3>
+      <ol id="hours" class="hours"></ol>
+      <ul class="key" id="key"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="board-h">
+    <div class="board">
+      <div class="board-top">
+        <h2 id="board-h">In your sky</h2>
+        <p id="where"></p>
+      </div>
+      <ol id="planes" class="planes"></ol>
+      <p id="none" class="empty" hidden></p>
+    </div>
+    <p id="tally" class="tally"></p>
+  </section>
+</main>
+
+<section class="wrap explain" aria-labelledby="ex-h">
+  <h2 id="ex-h">So what are the trails?</h2>
+  <p>Any jet can leave a trail. Whether it does depends on the weather. Burning fuel makes water vapour, and in very cold air that freezes into ice, the same way your breath fogs in winter.</p>
+  <p>In dry air the ice vanishes in seconds. In damp air it hangs about and spreads out. That’s why two planes a few thousand feet apart can look so different, and why some days have trails everywhere and others have none.</p>
+  <p>Jet2 to Tenerife is not emptying out weather manipulation chemicals.</p>
+  <p>Trails do matter, though. The lingering ones trap heat, so there are people working out how to route planes around the air that makes them. <a href="https://contrails.org/" rel="noopener">Read more at Contrails.org</a>.</p>
+
+  <details>
+    <summary>How this works, and where it can be wrong</summary>
+    <p><strong>Planes.</strong> Aircraft broadcast their position, and volunteers with small receivers pick it up. Some aircraft don’t broadcast, and some places have no receiver nearby, so this isn’t everything in the sky.</p>
+    <p><strong>Routes.</strong> Planes don’t broadcast where they’re going. The route is looked up from the flight’s callsign in a list kept by volunteers. If it isn’t listed, or doesn’t fit where the plane is, you’ll see “route not listed”.</p>
+    <p><strong>Trails.</strong> The forecast temperature and humidity at each plane’s height go into the Schmidt-Appleman formula, which says whether a trail can form. Humidity then decides whether it lasts. Humidity that high up is hard to forecast, so expect some misses. Look up and check.</p>
+    <p><strong>Your location.</strong> It’s rounded to about a kilometre before it leaves your device. This site passes the rounded location to the plane and weather services without your IP address, and doesn’t save it to disk. No cookies, no tracking.</p>
+  </details>
+</section>
+
+<footer class="wrap foot">
+  <p class="by">Built by Rich at <a href="https://selfhostedhome.co.uk" rel="noopener">Self Hosted Home UK</a>, out of curiosity. No adverts, no tracking, nobody paying for it. <a href="https://github.com/SelfHostedHomeUK/in-plane-sight" rel="noopener">See the code on GitHub</a>.</p>
+  <p>Plane data from <a href="https://adsb.lol" rel="noopener">adsb.lol</a>. Routes, airlines and aircraft types from <a href="https://github.com/vradarserver/standing-data" rel="noopener">Virtual Radar Server</a>. Weather from <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a> and ECMWF, CC BY 4.0. UK postcodes from <a href="https://postcodes.io" rel="noopener">postcodes.io</a>.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
