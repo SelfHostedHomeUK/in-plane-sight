@@ -1,0 +1,64 @@
+{
+ "ac": [
+  {
+   "hex": "4067bf",
+   "flight": "HLE72 ",
+   "r": "G-HEMN",
+   "t": "EC35",
+   "alt_baro": 2425,
+   "track": 287.74,
+   "category": "A7",
+   "lat": 53.757314,
+   "lon": -2.393404,
+   "seen_pos": 0.7
+  },
+  {
+   "hex": "4d226f",
+   "flight": "RYR65XE ",
+   "r": "9H-QBG",
+   "t": "B738",
+   "alt_baro": 38000,
+   "track": 341.66,
+   "category": "A3",
+   "lat": 53.977295,
+   "lon": -2.374224,
+   "seen_pos": 0.4
+  },
+  {
+   "hex": "407cb0",
+   "flight": "RUK7HW ",
+   "r": "G-RUKD",
+   "t": "B738",
+   "alt_baro": 11375,
+   "track": 199.55,
+   "category": "A3",
+   "lat": 53.982301,
+   "lon": -2.160995,
+   "seen_pos": 0.4
+  },
+  {
+   "hex": "405a48",
+   "flight": "SHT12Z ",
+   "r": "G-EUUZ",
+   "t": "A320",
+   "alt_baro": 30700,
+   "track": 336.7,
+   "category": "A3",
+   "lat": 53.747352,
+   "lon": -1.581547,
+   "seen_pos": 0
+  },
+  {
+   "hex": "4070f4",
+   "flight": "VOR05 ",
+   "r": "G-GBAS",
+   "t": "DA62",
+   "alt_baro": 3600,
+   "track": 174.36,
+   "category": "A1",
+   "lat": 53.506351,
+   "lon": -1.562159,
+   "seen_pos": 0.5
+  }
+ ]
+}

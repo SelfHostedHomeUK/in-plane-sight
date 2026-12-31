@@ -1,0 +1,59 @@
+[
+ {
+  "callsign": "RYR65XE",
+  "_airports": [
+   {
+    "iata": "ALC",
+    "location": "Alicante",
+    "countryiso2": "ES",
+    "lat": 38.2822,
+    "lon": -0.558156
+   },
+   {
+    "iata": "EDI",
+    "location": "Edinburgh",
+    "countryiso2": "GB",
+    "lat": 55.950001,
+    "lon": -3.3725
+   }
+  ]
+ },
+ {
+  "callsign": "SHT12Z",
+  "_airports": [
+   {
+    "iata": "LHR",
+    "location": "London",
+    "countryiso2": "GB",
+    "lat": 51.4706,
+    "lon": -0.461941
+   },
+   {
+    "iata": "NCL",
+    "location": "Newcastle",
+    "countryiso2": "GB",
+    "lat": 55.037498,
+    "lon": -1.69167
+   }
+  ]
+ },
+ {
+  "callsign": "RUK7HW",
+  "_airports": [
+   {
+    "iata": "GOT",
+    "location": "Gothenburg",
+    "countryiso2": "SE",
+    "lat": 57.6628,
+    "lon": 12.2798
+   },
+   {
+    "iata": "MAN",
+    "location": "Manchester",
+    "countryiso2": "GB",
+    "lat": 53.353699,
+    "lon": -2.27495
+   }
+  ]
+ }
+]
