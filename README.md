@@ -4,7 +4,7 @@ Are they spraying chemicals, or going to Alicante?
 
 **[Try it on your own sky](https://inplanesight.selfhostedhome.co.uk)**
 
-![The sky map and trail forecast beside a list of flights, including Leeds to Alicante](docs/screenshot.png)
+![Three phone screens: the search page, the sky map with its trail forecast, and a list of flights with their routes](docs/screenshot.png)
 
 Shows the planes above you, where they're going, and whether today's weather will make their trails linger. Runs in one small Docker container. No API keys, no database, no npm packages.
 
@@ -33,7 +33,7 @@ All optional. Set them in `docker-compose.yml`.
 | `DEFAULT_LAT`, `DEFAULT_LON`, `DEFAULT_NAME` | Opens straight onto your own sky. Anyone who can open the page can see this location, so leave it out on a public site. |
 | `RECEIVER_URL` | Uses your own ADS-B receiver for positions, e.g. `http://192.168.1.50/tar1090/data/aircraft.json`. Routes are still looked up online. |
 | `RADIUS_NM` | How far to look, in nautical miles. Default 25. |
-| `TRUST_PROXY` | Set to `1` behind a Cloudflare Tunnel, so the request limit applies per visitor and not to everyone at once. |
+| `TRUST_PROXY` | Set to `1` behind a Cloudflare Tunnel, so the request limit applies per visitor and not to everyone at once. Leave it at `0` otherwise, or visitors can dodge the limit by faking their address. |
 | `REQUESTS_PER_MINUTE` | Limit per visitor. Default 20. |
 | `USER_AGENT` | How you introduce yourself to the free services. Adding a contact address is polite. |
 
