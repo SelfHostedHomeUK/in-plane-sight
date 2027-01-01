@@ -1,6 +1,6 @@
 # In Plane Sight
 
-Are they spraying chemicals? Or just going to Alicante.
+Are they spraying chemicals? Or just going to Alicante 🤷🏻‍♂️ ✈️ 🏖️
 
 **[Try it on your own sky](https://inplanesight.selfhostedhome.co.uk)** or [read the story behind it](https://selfhostedhome.co.uk/in-plane-sight/)
 
