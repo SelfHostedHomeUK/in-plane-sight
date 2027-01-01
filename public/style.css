@@ -100,6 +100,17 @@ i.none::after { height: 0; }
 .empty { padding: 26px 18px; }
 .tally { margin: 14px 0 0; }
 
+/* The private tally page */
+.stats { padding-top: 28px; padding-bottom: 48px; }
+.totals { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 0 0 28px; }
+.totals div { display: flex; flex-direction: column; }
+.totals dd { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stats table { width: min(100%, 620px); border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.stats th, .stats td { padding: 10px 12px; text-align: right; border-top: 1px solid #d6e3ea; font-weight: 400; }
+.stats th:first-child { text-align: left; }
+.stats thead th { background: var(--sign); border-top: 0; font-weight: 700; }
+.small { margin-top: 18px; max-width: 60ch; font-size: .9rem; color: var(--soft); }
+
 .explain { padding-top: 44px; padding-bottom: 20px; }
 .explain h2 { font-size: 1.7rem; letter-spacing: -.02em; margin-bottom: 12px; }
 .explain p { max-width: 64ch; margin-bottom: 14px; }

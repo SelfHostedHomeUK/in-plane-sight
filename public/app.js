@@ -174,7 +174,7 @@ async function check(first) {
   const mine = ++request;
   if (first) { say('Looking up…'); busy(true); refreshes = 0; seen.clear(); }
   try {
-    const data = await post('/api/sky', { lat: place.lat, lon: place.lon });
+    const data = await post('/api/sky', { lat: place.lat, lon: place.lon, first });
     if (mine !== request) return;
     draw(data);
     say(`Checked at ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}.`);
@@ -240,6 +240,7 @@ $('key').replaceChildren(...Object.entries(KEY).map(([code, text]) => {
 }));
 
 fetch('/api/config').then((r) => r.json()).then((c) => {
+  $('tally-note').hidden = !c.tally;
   if (c.demo) place = { name: 'Baildon', lat: 53.85, lon: -1.76 };
   else if (c.home) place = c.home;
   if (place) check(true);
