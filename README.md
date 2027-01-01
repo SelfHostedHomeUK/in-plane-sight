@@ -2,7 +2,7 @@
 
 Are they spraying chemicals? Or just going to Alicante.
 
-**[Try it on your own sky](https://inplanesight.selfhostedhome.co.uk)**
+**[Try it on your own sky](https://inplanesight.selfhostedhome.co.uk)** or [read the story behind it](https://selfhostedhome.co.uk/in-plane-sight/)
 
 ![Three phone screens: the search page, the sky map with its trail forecast, and a list of flights with their routes](docs/screenshot.png)
 
@@ -86,3 +86,5 @@ Planes: adsb.lol. Routes, airlines and aircraft types: [Virtual Radar Server sta
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+Built by Rich at [Self Hosted Home UK](https://selfhostedhome.co.uk).
