@@ -7,13 +7,20 @@ services:
       - "3015:3000"
     environment:
       DEMO: ${DEMO:-0}
-      # Set to 1 behind a Cloudflare Tunnel
-      TRUST_PROXY: "0"
+      # These two are best set in a .env file next to this one. See the README.
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      STATS: ${STATS:-0}
+      TZ: ${TZ:-UTC}
       # DEFAULT_LAT: "53.80"
       # DEFAULT_LON: "-1.55"
       # DEFAULT_NAME: "Leeds"
       # RECEIVER_URL: "http://192.168.1.50/tar1090/data/aircraft.json"
+    volumes:
+      - stats:/app/stats
     read_only: true
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
+
+volumes:
+  stats:

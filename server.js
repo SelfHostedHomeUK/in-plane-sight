@@ -4,16 +4,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { look, findPlace, UpstreamError, DEMO } = require('./lib/sky');
+const { Stats } = require('./lib/stats');
 
 const PORT = Number(process.env.PORT) || 3000;
 // Set to 1 only when behind Cloudflare, so limits apply per visitor.
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+// Off unless asked for. Counts events, never who or where.
+const stats = process.env.STATS === '1' && !DEMO
+  ? new Stats(process.env.STATS_DIR || path.join(__dirname, 'stats'), process.env.TZ || 'UTC')
+  : null;
 const PER_MINUTE = Number(process.env.REQUESTS_PER_MINUTE) || 20;
 
 const round2 = (n) => Math.round(n * 100) / 100;
 const hasDefault = Boolean(process.env.DEFAULT_LAT && process.env.DEFAULT_LON);
 const config = {
   demo: DEMO,
+  tally: Boolean(stats),
   home: hasDefault
     ? { name: process.env.DEFAULT_NAME || 'Home', lat: round2(Number(process.env.DEFAULT_LAT)), lon: round2(Number(process.env.DEFAULT_LON)) }
     : null,
@@ -42,6 +48,14 @@ const SECURITY = {
   'referrer-policy': 'no-referrer',
   'x-content-type-options': 'nosniff',
 };
+
+// Anything arriving through a proxy came from outside.
+const viaProxy = (req) => Boolean(req.headers['cf-connecting-ip'] || req.headers['cf-ray'] || req.headers['x-forwarded-for']);
+// Behind Cloudflare, the owner testing at home isn't a visit. Nor is a bot
+// that says it's one, or a browser loading the page just in case.
+const countable = (req) => stats && (!TRUST_PROXY || viaProxy(req))
+  && !/bot|crawl|spider|preview|monitor|curl|wget/i.test(req.headers['user-agent'] || 'bot')
+  && !/prefetch/.test(req.headers['sec-purpose'] || '');
 
 const visits = new Map();
 setInterval(() => visits.clear(), 60000).unref();
@@ -76,8 +90,13 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' || req.method === 'HEAD') {
       if (url === '/healthz') return send(res, 200, { ok: true });
       if (url === '/api/config') return send(res, 200, config);
+      if (url === '/stats' && stats && !viaProxy(req)) {
+        res.writeHead(200, { ...SECURITY, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+        return res.end(req.method === 'HEAD' ? undefined : stats.html());
+      }
       const file = files.get(url);
       if (!file) return send(res, 404, { error: 'Not found.' });
+      if (url === '/' && req.method === 'GET' && countable(req)) stats.page();
       res.writeHead(200, { ...SECURITY, 'content-type': file.type, 'cache-control': 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : file.body);
     }
@@ -96,7 +115,13 @@ const server = http.createServer(async (req, res) => {
       if (typeof lat !== 'number' || typeof lon !== 'number' || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) {
         return send(res, 400, { error: 'That location doesn’t look right.' });
       }
-      return send(res, 200, await look(round2(lat), round2(lon)));
+      const answer = await look(round2(lat), round2(lon));
+      if (countable(req)) {
+        // The page refreshes itself; only the first look is a check.
+        if (body.first === true) stats.sky();
+        stats.alicante(answer.planes);
+      }
+      return send(res, 200, answer);
     }
     return send(res, 405, { error: 'Not allowed.' });
   } catch (err) {
@@ -108,4 +133,4 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => console.log(`In Plane Sight on port ${PORT}${DEMO ? ' (sample data)' : ''}`));
-for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { server.close(() => process.exit(0)); server.closeAllConnections(); });
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { if (stats) stats.save(); server.close(() => process.exit(0)); server.closeAllConnections(); });

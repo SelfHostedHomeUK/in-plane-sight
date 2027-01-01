@@ -26,7 +26,15 @@ DEMO=1 docker compose up --build
 
 ## Settings
 
-All optional. Set them in `docker-compose.yml`.
+All optional. Put `TRUST_PROXY`, `STATS` and `TZ` in a file called `.env` next to `docker-compose.yml`, so they survive an update:
+
+```
+TRUST_PROXY=1
+STATS=1
+TZ=Europe/London
+```
+
+Set the others in `docker-compose.yml`.
 
 | Setting | What it does |
 | --- | --- |
@@ -34,6 +42,8 @@ All optional. Set them in `docker-compose.yml`.
 | `RECEIVER_URL` | Uses your own ADS-B receiver for positions, e.g. `http://192.168.1.50/tar1090/data/aircraft.json`. Routes are still looked up online. |
 | `RADIUS_NM` | How far to look, in nautical miles. Default 25. |
 | `TRUST_PROXY` | Set to `1` behind a Cloudflare Tunnel, so the request limit applies per visitor and not to everyone at once. Leave it at `0` otherwise, or visitors can dodge the limit by faking their address. |
+| `STATS` | Set to `1` to keep a daily tally. Off by default. See below. |
+| `TZ` | Your time zone, so the tally's days start at midnight where you are. Default `UTC`. |
 | `REQUESTS_PER_MINUTE` | Limit per visitor. Default 20. |
 | `USER_AGENT` | How you introduce yourself to the free services. Adding a contact address is polite. |
 
@@ -55,7 +65,13 @@ Plane positions are cached for 15 seconds, routes for 12 hours and weather for a
 
 ## Privacy
 
-The browser rounds the location to two decimal places (about a kilometre) before sending it. It travels in the request body, so it stays out of access logs. It's held in memory briefly for caching and never written to disk. The plane and weather services see your server's address, not the visitor's.
+The browser rounds the location to two decimal places (about a kilometre) before sending it. It travels in the request body, so it stays out of access logs. It's held in memory briefly for caching and never written to disk, with or without the tally. The plane and weather services see your server's address, not the visitor's.
+
+### The tally
+
+With `STATS=1`, the app counts pages opened, skies checked and Alicante flights spotted, by day. It stores those numbers and the Alicante callsigns, and nothing about visitors. The page tells visitors it's counting.
+
+See it at `http://your-server:3015/stats`. That page refuses anything arriving through a proxy, so it isn't visible through a Cloudflare Tunnel. If you open the port to the internet directly, anyone could see it.
 
 ## Tests
 
